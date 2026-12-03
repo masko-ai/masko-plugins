@@ -58,7 +58,7 @@ When the user already said to go ahead, make it in one call with plain words: Ma
 
 ## Price
 
-Standard costs $0.25 a second, from 2 to 15 whole seconds; 5 seconds when `duration` is left out. Tell the user the price and get a yes before making it. Never raise the duration or make more clips than asked without saying so.
+Standard costs $0.25 a second, 2 to 15 s, 5 by default. Premium (`quality`): $0.75 a second, 3 to 30 s, closest to its look. Tell the user the price and get a yes before making it. Never raise the duration or make more clips than asked without saying so.
 
 ## Sound
 

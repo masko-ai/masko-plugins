@@ -53,7 +53,7 @@ Never put the user's files on another public host to get a link, and never send 
 
 ## Draw poses
 
-`generate_mascot_image` draws one pose: a still picture with a transparent background, for $0.125. Tell the user the price and get a yes first, unless they already agreed.
+`generate_mascot_image` draws one pose: a still picture with a transparent background, for $0.125. `quality: "premium"` costs $1.88 and stays closest to the mascot's look, for brand mascots; it refuses realistic people. Tell the user the price and get a yes first, unless they already agreed.
 
 Write `pose` as one still moment. It says what happens, never how the mascot looks:
 
@@ -71,6 +71,16 @@ Give every pose a `name` of 1 to 3 words, such as "Cheering". `references` with 
 ## Keep the look the user likes
 
 A mascot made from a description has no reference picture, so each pose is drawn from the description alone and can differ. Show the first pose; once the user likes it, pass its `asset_id` to `update_mascot` in `references`, so later poses and animations match it.
+
+## Variants
+
+A variant is another look of the same mascot, such as an outfit or a new style, kept beside the Original. To make one:
+
+1. Draw a pose with the change: `generate_mascot_image` with the change in `pose`, such as "standing, wearing a black pirate hat". To bring in an object or clothing the user shows you, add its picture in `references` with a `reference_note` like "the hat from this picture".
+2. Show it to the user. If it is not right, draw again.
+3. Once they like it, `update_mascot` with `add_variant_name` and that pose's `asset_id` in `add_variant_picture`. Free. Masko reads the look from the picture, and the pose becomes the variant's first pose.
+
+Then pass its `variant_id` to `generate_mascot_image`, `animate_mascot`, `make_talking_animation` or `create_canvas` to make things in it. `save_canvas` with `variant_id` changes the variant an existing canvas makes new poses in. To copy a whole canvas into a variant with the same movements, see the interactive mascot guide.
 
 ## Backgrounds
 

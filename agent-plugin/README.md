@@ -30,7 +30,11 @@ mcp_servers:
   masko:
     url: "https://masko.ai/api/mcp"
     auth: oauth
+    trust: untrusted
 ```
+
+`trust: untrusted` makes Hermes ask you before each call that saves or spends
+credits, also in runs nobody watches.
 
 Then run `hermes mcp login masko`. Your browser opens masko.ai: choose the
 workspace whose credits Hermes will use and click **Connect Masko**. Start a
